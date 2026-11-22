@@ -1,0 +1,149 @@
+{
+    "experimental": {
+        "cache_file": {
+            "enabled": true
+        },
+        "clash_api": {
+            "external_controller": "127.0.0.1:9090"
+        }
+    },
+    "dns": {
+        "servers": [
+            {
+                "tag": "remote",
+                "type": "https",
+                "server": "1.1.1.1",
+                "detour": "proxy"
+            },
+            {
+                "tag": "local",
+                "type": "udp",
+                "server": "77.88.8.8"
+            }
+        ],
+        "rules": [
+            {
+                "domain_suffix": [
+                    ".ru",
+                    ".su",
+                    ".рф"
+                ],
+                "action": "route",
+                "server": "local"
+            }
+        ],
+        "final": "remote",
+        "strategy": "prefer_ipv4",
+        "optimistic": true
+    },
+    "inbounds": [
+        {
+            "type": "tun",
+            "tag": "tun-in",
+            "address": [
+                "172.18.0.1/30",
+                "fdfe:dcba:9876::1/126"
+            ],
+            "auto_route": true,
+            "strict_route": true
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct"
+        },
+        {
+            "type": "selector",
+            "tag": "proxy",
+            "outbounds": [
+                "msk2-tor-hy2",
+                "msk2-ss-hy2",
+                "msk2-tor-vless",
+                "msk2-ss-vless"
+            ],
+            "interrupt_exist_connections": true
+        },
+        {
+            "type": "selector",
+            "tag": "out",
+            "outbounds": [
+                "direct",
+                "proxy"
+            ],
+            "interrupt_exist_connections": true
+        }
+    ],
+    "route": {
+        "auto_detect_interface": true,
+        "default_domain_resolver": "local",
+        "rules": [
+            {
+                "ip_is_private": true,
+                "outbound": "direct"
+            },
+            {
+                "action": "sniff"
+            },
+            {
+                "protocol": "dns",
+                "action": "hijack-dns"
+            },
+            {
+                "domain_suffix": [
+                    ".ru",
+                    ".su",
+                    ".рф"
+                ],
+                "outbound": "direct"
+            },
+            {
+                "domain": [
+                    "docs.rs"
+                ],
+                "outbound": "direct"
+            },
+            {
+                "domain_keyword": [
+                    "github",
+                    "huggingface",
+                    "hf",
+                    "deepseek"
+                ],
+                "outbound": "direct"
+            },
+            {
+                "rule_set": [
+                    "geosite-ru-available-only-inside",
+                    "geosite-category-ru",
+                    "geoip-ru"
+                ],
+                "outbound": "direct"
+            }
+        ],
+        "rule_set": [
+            {
+                "tag": "geoip-ru",
+                "type": "remote",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-ru.srs",
+                "download_detour": "proxy"
+            },
+            {
+                "tag": "geosite-category-ru",
+                "type": "remote",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-ru.srs",
+                "download_detour": "proxy"
+            },
+            {
+                "tag": "geosite-ru-available-only-inside",
+                "type": "remote",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-ru-available-only-inside.srs",
+                "download_detour": "proxy"
+            }
+        ],
+        "final": "out"
+    }
+}

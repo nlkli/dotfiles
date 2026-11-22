@@ -399,6 +399,14 @@ AlignConsecutiveDeclarations: false
 AlignTrailingComments: false
 EOF
 }
+macos-dns-set() {
+    sudo networksetup -setdnsservers Wi-Fi 1.1.1.1
+    sudo dscacheutil -flushcache
+    sudo killall -HUP mDNSResponder
+}
+macos-dns-clear() {
+    sudo networksetup -setdnsservers Wi-Fi empty
+}
 # mark/lable/block !lscolor
 LS_COLORS="rs=0:no=00:fi=00"
 LS_COLORS+=":di=01;34"

@@ -488,7 +488,7 @@ local lspservers_ensure_installed = {
     "html",
     "vtsls",
     "emmet_ls",
-    "pyright",
+    "basedpyright",
     "rust_analyzer",
     "gopls",
     "jsonls",
@@ -558,31 +558,31 @@ if vim.fn.executable("c3_ls") == 1 then
 end
 
 -- recol:start
--- This One Goes to 11
+-- Gruvbox Dark
 local function applyRecolTheme()
     vim.cmd("highlight clear")
     if vim.fn.has("syntax_on") then vim.cmd("syntax reset") end
     local P = {
-        black   = { "#292722", "#827b6d" },
-        red     = { "#ef7d69", "#ffb39d" },
-        green   = { "#89b67c", "#b8e3a5" },
-        yellow  = { "#d6aa4a", "#ffd36b" },
-        blue    = { "#82a8c8", "#b4d7f2" },
-        magenta = { "#b49ac7", "#e3c4f3" },
-        cyan    = { "#78b8b0", "#a6e7de" },
-        white   = { "#ccc2ad", "#f5ebd5" },
-        orange  = { "#e3955b", "#ffc387" },
-        pink    = { "#d5907a", "#eebfa8" },
-        bg = { "#050504", "#10100f", "#1f1f1d", "#30302d", "#50504b" },
-        fg = { "#fff4db", "#f0e6ce", "#b8b09e", "#878274" },
-        sel = { "#33312d", "#312a19" },
-        cur = { "#e6b74e", "#10100f" },
-        comment = "#969082",
+        black   = { "#282828", "#928374" },
+        red     = { "#dc3629", "#ff6046" },
+        green   = { "#98971a", "#b8bb26" },
+        yellow  = { "#bf8500", "#e3a911" },
+        blue    = { "#458588", "#83a598" },
+        magenta = { "#b16286", "#d3869b" },
+        cyan    = { "#689d6a", "#8ec07c" },
+        white   = { "#a89984", "#ebdbb2" },
+        orange  = { "#cf651c", "#f28834" },
+        pink    = { "#bc5e45", "#e0835d" },
+        bg = { "#1d1d1d", "#282828", "#373737", "#484848", "#686868" },
+        fg = { "#fae9be", "#ebdbb2", "#b3a788", "#827a63" },
+        sel = { "#46443d", "#46443d" },
+        cur = { "#ebdbb2", "#282828" },
+        comment = "#9d937b",
         diff = {
-            add = "#4d6346",
-            del = "#80473c",
-            change = "#495c6c",
-            txt = "#524759",
+            add = "#606021",
+            del = "#822f29",
+            change = "#375758",
+            txt = "#5f3f4e",
         }
     }
     for group, opts in pairs({

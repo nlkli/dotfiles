@@ -208,26 +208,26 @@ function! s:RecolApply() abort
     endif
 
     let P = {}
-    let P.black   = ["", "#292722", "#827b6d"]
-    let P.red     = ["", "#ef7d69", "#ffb39d"]
-    let P.green   = ["", "#89b67c", "#b8e3a5"]
-    let P.yellow  = ["", "#d6aa4a", "#ffd36b"]
-    let P.blue    = ["", "#82a8c8", "#b4d7f2"]
-    let P.magenta = ["", "#b49ac7", "#e3c4f3"]
-    let P.cyan    = ["", "#78b8b0", "#a6e7de"]
-    let P.white   = ["", "#ccc2ad", "#f5ebd5"]
-    let P.orange  = ["", "#e3955b", "#ffc387"]
-    let P.pink    = ["", "#d5907a", "#eebfa8"]
-    let P.bg      = ["", "#050504", "#10100f", "#1f1f1d", "#30302d", "#50504b"]
-    let P.fg      = ["", "#fff4db", "#f0e6ce", "#b8b09e", "#878274"]
-    let P.sel     = ["", "#33312d", "#312a19"]
-    let P.cur     = ["", "#e6b74e", "#10100f"]
-    let P.comment = "#969082"
+    let P.black   = ["", "#282828", "#928374"]
+    let P.red     = ["", "#dc3629", "#ff6046"]
+    let P.green   = ["", "#98971a", "#b8bb26"]
+    let P.yellow  = ["", "#bf8500", "#e3a911"]
+    let P.blue    = ["", "#458588", "#83a598"]
+    let P.magenta = ["", "#b16286", "#d3869b"]
+    let P.cyan    = ["", "#689d6a", "#8ec07c"]
+    let P.white   = ["", "#a89984", "#ebdbb2"]
+    let P.orange  = ["", "#cf651c", "#f28834"]
+    let P.pink    = ["", "#bc5e45", "#e0835d"]
+    let P.bg      = ["", "#1d1d1d", "#282828", "#373737", "#484848", "#686868"]
+    let P.fg      = ["", "#fae9be", "#ebdbb2", "#b3a788", "#827a63"]
+    let P.sel     = ["", "#46443d", "#46443d"]
+    let P.cur     = ["", "#ebdbb2", "#282828"]
+    let P.comment = "#9d937b"
     let P.diff = {}
-    let P.diff["add"]    = "#4d6346"
-    let P.diff["del"]    = "#80473c"
-    let P.diff["change"] = "#495c6c"
-    let P.diff["txt"]    = "#524759"
+    let P.diff["add"]    = "#606021"
+    let P.diff["del"]    = "#822f29"
+    let P.diff["change"] = "#375758"
+    let P.diff["txt"]    = "#5f3f4e"
 
     call s:RecolHi("Normal",       P.fg[2], P.bg[2])
     call s:RecolHi("Terminal",     P.fg[2], P.bg[2])
@@ -423,7 +423,7 @@ function! s:RecolApply() abort
     highlight! link LspInformationText       DiagnosticInfo
     highlight! link LspHintText              DiagnosticHint
 
-    let g:colors_name = "This One Goes to 11"
+    let g:colors_name = "Gruvbox Dark"
 endfunction
 call s:RecolApply()
 " recol:end

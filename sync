@@ -32,6 +32,7 @@ GITCONFIG_FILE="$HOME/.gitconfig"
 ZSHRC_FILE="$HOME/.zshrc"
 BASHRC_FILE="$HOME/.bashrc"
 TMUX_FILE="$HOME/.tmux.conf"
+SINGBOX_FILE="$HOME/.config/sing-box/config.json"
 
 # Repository file configs
 VIMRC_REPO="$CONFIG_DIR/.vimrc"
@@ -39,6 +40,7 @@ GITCONFIG_REPO="$CONFIG_DIR/.gitconfig"
 ZSHRC_REPO="$CONFIG_DIR/.zshrc"
 BASHRC_REPO="$CONFIG_DIR/.bashrc"
 TMUX_REPO="$CONFIG_DIR/.tmux.conf"
+SINGBOX_REPO="$CONFIG_DIR/sing-box.json"
 
 MODE="${1:-}"
 
@@ -116,5 +118,6 @@ sync "$GITCONFIG_FILE" "$GITCONFIG_REPO"
 sync "$ZSHRC_FILE"     "$ZSHRC_REPO"
 sync "$BASHRC_FILE"    "$BASHRC_REPO"
 sync "$TMUX_FILE"      "$TMUX_REPO"
+sync "$SINGBOX_FILE"   "$SINGBOX_REPO"
 
 rm -f ./config/nvim/nvim-pack-lock.json
