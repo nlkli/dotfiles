@@ -48,20 +48,53 @@ if [ -f "$PENV" ]; then
     set +a
 fi
 # mark/lable/block !llama
-export LLAMA_MODELS_DIR=$HOME/.local/llama.cpp.models
+export LLAMA_MODELS_DIR=$HOME/.local/llm-gguf-models
 export LLAMA_SERVER_PORT=8888
 export LLAMA_BASE_URL=http://127.0.0.1:$LLAMA_SERVER_PORT
+export LLAMA_SERVER_URL=$LLAMA_BASE_URL
 export LLAMA_API_KEY=
 export LLAMA_CTX_SIZE=99999 #25000
+#       -ngl 999 \
+#       --no-models-autoload \
 run-llama-server() {
     llama-server \
         --port $LLAMA_SERVER_PORT \
         --models-dir $LLAMA_MODELS_DIR \
-        --no-models-autoload \
-        --jinja \
         -ngl 999 \
+        --cache-reuse 256 \
+        --models-max 1 \
         --ctx-size $LLAMA_CTX_SIZE \
         --sleep-idle-seconds 4200
+}
+# list server models: id and status
+_llama_models() {
+    curl -fsS "$LLAMA_BASE_URL/models" |
+        jq -r '.data | sort_by(.id)[] | [.id, .status.value] | @tsv'
+}
+llama-list() {
+    local out
+    out=$(_llama_models) || return 1
+    print -r -- "$out" | awk -F'\t' '{printf "%d. %s [%s]\n", NR, $1, $2}'
+}
+llama-load() {
+    [[ -n $1 ]] || { print -u2 "usage: llama-load <number|name>"; return 1 }
+
+    local out model
+    local -a ids
+    out=$(_llama_models) || return 1
+    ids=(${(f)"$(print -r -- "$out" | cut -f1)"})
+
+    if [[ $1 == <-> ]]; then
+        model=${ids[$1]}            # by number
+    else
+        model=${ids[(re)$1]}        # by exact name
+    fi
+    [[ -n $model ]] || { print -u2 "model not found: $1"; return 1 }
+
+    print "loading: $model"
+    curl -fsS "$LLAMA_BASE_URL/models/load" \
+        -H 'Content-Type: application/json' \
+        -d "$(jq -nc --arg m "$model" '{model: $m}')" && print
 }
 # mark/lable/block !alias
 alias e="${EDITOR:-vim}"

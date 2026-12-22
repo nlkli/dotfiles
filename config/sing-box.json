@@ -57,6 +57,10 @@
             "type": "selector",
             "tag": "proxy",
             "outbounds": [
+                "msk1-tor-hy2",
+                "msk1-ss-hy2",
+                "msk1-tor-vless",
+                "msk1-ss-vless", 
                 "msk2-tor-hy2",
                 "msk2-ss-hy2",
                 "msk2-tor-vless",
@@ -106,9 +110,18 @@
             {
                 "domain_keyword": [
                     "github",
-                    "huggingface",
-                    "hf",
-                    "deepseek"
+                    "githubusercontent",
+                    "npmjs",
+                    "deepseek",
+                    "bybit",
+                    "binance"
+                ],
+                "outbound": "direct"
+            },
+            {
+                "ip_cidr": [
+                    "185.232.169.151/32",
+                    "178.253.44.15/32"
                 ],
                 "outbound": "direct"
             },

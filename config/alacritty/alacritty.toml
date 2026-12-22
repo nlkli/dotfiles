@@ -1,54 +1,54 @@
 [colors.primary]
-background = "#282828"
-foreground = "#ebdbb2"
-dim_foreground = "#b3a788"
-bright_foreground = "#fae9be"
+background = "#161719"
+foreground = "#b7bcba"
+dim_foreground = "#808482"
+bright_foreground = "#c6cbc9"
 
 [colors.cursor]
-text = "#282828"
-cursor = "#ebdbb2"
+text = "#1e1f22"
+cursor = "#b7bcba"
 
 [colors.selection]
-text = "#ebdbb2"
-background = "#665c54"
+text = "#b7bcba"
+background = "#1e1f22"
 
 [colors.normal]
-black = "#282828"
-red = "#dc3629"
-green = "#98971a"
-yellow = "#bf8500"
-blue = "#458588"
-magenta = "#b16286"
-cyan = "#689d6a"
-white = "#a89984"
+black = "#2a2e33"
+red = "#d26366"
+green = "#b3bf5a"
+yellow = "#e4b55e"
+blue = "#7b9dbd"
+magenta = "#af8bba"
+cyan = "#7fbfb4"
+white = "#b5b9b6"
 
 [colors.bright]
-black = "#928374"
-red = "#ff6046"
-green = "#b8bb26"
-yellow = "#e3a911"
-blue = "#83a598"
-magenta = "#d3869b"
-cyan = "#8ec07c"
-white = "#ebdbb2"
+black = "#434548"
+red = "#8d2e32"
+green = "#798431"
+yellow = "#bd6830"
+blue = "#4b6b88"
+magenta = "#6e5079"
+cyan = "#4d7b74"
+white = "#5a626a"
 
 [colors.dim]
-black = "#212121"
-red = "#b42c22"
-green = "#7d7c15"
-yellow = "#9d6d00"
-blue = "#396d70"
-magenta = "#91506e"
-cyan = "#558157"
-white = "#8a7d6c"
+black = "#22262a"
+red = "#ac5154"
+green = "#939d4a"
+yellow = "#bb944d"
+blue = "#65819b"
+magenta = "#907299"
+cyan = "#689d94"
+white = "#949895"
 
 [[colors.indexed_colors]]
 index = 16
-color = "#cf651c"
+color = "#dc8d63"
 
 [[colors.indexed_colors]]
 index = 17
-color = "#bc5e45"
+color = "#b77a77"
 
 [font]
 size = 24

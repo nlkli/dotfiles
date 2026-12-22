@@ -4,8 +4,8 @@ colorscheme default
 set number
 set relativenumber
 set wrap
-set scrolloff=4
-set sidescrolloff=4
+set scrolloff=5
+set sidescrolloff=5
 set showmatch
 set matchtime=2
 set guicursor=i:block
@@ -84,13 +84,13 @@ nnoremap <leader>s :%s/\<<C-r><C-w>\>//g<Left><Left>
 xnoremap <leader>s y:%s/<C-r>"//g<Left><Left>
 nnoremap <leader>b :bnext<CR>
 nnoremap <leader>B :bnext<CR>
-nnoremap <leader>o :copen<CR>
-nnoremap <leader>l :lopen<CR>
+" nnoremap <leader>o :copen<CR>
+" nnoremap <leader>l :lopen<CR>
 nnoremap <leader>n :cnext<CR>
 nnoremap <leader>N :cprev<CR>
 nnoremap <leader>ln :lnext<CR>
 nnoremap <leader>lN :lprev<CR>
-nnoremap <leader>c :cclose \| lclose<CR>
+" nnoremap <leader>c :cclose \| lclose<CR>
 nnoremap <leader>t :tabnew \| edit .<CR>
 nnoremap <leader>R :source ~/.vim/.vimrc<CR>
 
@@ -109,15 +109,36 @@ nnoremap <leader>ы :%s/\<<C-r><C-w>\>//g<Left><Left>
 xnoremap <leader>ы y:%s/<C-r>"//g<Left><Left>
 nnoremap <leader>и :bnext<CR>
 nnoremap <leader>И :bnext<CR>
-nnoremap <leader>щ :copen<CR>
-nnoremap <leader>д :lopen<CR>
+" nnoremap <leader>щ :copen<CR>
+" nnoremap <leader>д :lopen<CR>
 nnoremap <leader>т :cnext<CR>
 nnoremap <leader>Т :cprev<CR>
 nnoremap <leader>дт :lnext<CR>
 nnoremap <leader>дТ :lprev<CR>
-nnoremap <leader>с :cclose \| lclose<CR>
+" nnoremap <leader>с :cclose \| lclose<CR>
 nnoremap <leader>е :tabnew \| edit .<CR>
 nnoremap <leader>К :source ~/.vim/.vimrc<CR>
+
+function! ToggleQfList()
+    if !empty(filter(getwininfo(), 'v:val.quickfix'))
+        cclose
+    else
+        copen
+    endif
+endfunction
+
+function! ToggleLocList()
+    if !empty(filter(getwininfo(), 'v:val.loclist'))
+        lclose
+    else
+        lopen
+    endif
+endfunction
+
+nnoremap <leader>o :call ToggleQfList()<CR>
+nnoremap <leader>l :call ToggleLocList()<CR>
+nnoremap <leader>щ :call ToggleQfList()<CR>
+nnoremap <leader>д :call ToggleLocList()<CR>
 
 if executable("rg")
     set grepprg=rg\ --vimgrep
@@ -208,26 +229,26 @@ function! s:RecolApply() abort
     endif
 
     let P = {}
-    let P.black   = ["", "#282828", "#928374"]
-    let P.red     = ["", "#dc3629", "#ff6046"]
-    let P.green   = ["", "#98971a", "#b8bb26"]
-    let P.yellow  = ["", "#bf8500", "#e3a911"]
-    let P.blue    = ["", "#458588", "#83a598"]
-    let P.magenta = ["", "#b16286", "#d3869b"]
-    let P.cyan    = ["", "#689d6a", "#8ec07c"]
-    let P.white   = ["", "#a89984", "#ebdbb2"]
-    let P.orange  = ["", "#cf651c", "#f28834"]
-    let P.pink    = ["", "#bc5e45", "#e0835d"]
-    let P.bg      = ["", "#1d1d1d", "#282828", "#373737", "#484848", "#686868"]
-    let P.fg      = ["", "#fae9be", "#ebdbb2", "#b3a788", "#827a63"]
-    let P.sel     = ["", "#46443d", "#46443d"]
-    let P.cur     = ["", "#ebdbb2", "#282828"]
-    let P.comment = "#9d937b"
+    let P.black   = ["", "#2a2e33", "#434548"]
+    let P.red     = ["", "#d26366", "#8d2e32"]
+    let P.green   = ["", "#b3bf5a", "#798431"]
+    let P.yellow  = ["", "#e4b55e", "#bd6830"]
+    let P.blue    = ["", "#7b9dbd", "#4b6b88"]
+    let P.magenta = ["", "#af8bba", "#6e5079"]
+    let P.cyan    = ["", "#7fbfb4", "#4d7b74"]
+    let P.white   = ["", "#b5b9b6", "#5a626a"]
+    let P.orange  = ["", "#dc8d63", "#a54c32"]
+    let P.pink    = ["", "#b77a77", "#754344"]
+    let P.bg      = ["", "#0c0c0e", "#161719", "#232528", "#323439", "#4e5259"]
+    let P.fg      = ["", "#c6cbc9", "#b7bcba", "#808482", "#515353"]
+    let P.sel     = ["", "#2f3132", "#2f3132"]
+    let P.cur     = ["", "#b7bcba", "#1e1f22"]
+    let P.comment = "#777a7a"
     let P.diff = {}
-    let P.diff["add"]    = "#606021"
-    let P.diff["del"]    = "#822f29"
-    let P.diff["change"] = "#375758"
-    let P.diff["txt"]    = "#5f3f4e"
+    let P.diff["add"]    = "#656b3a"
+    let P.diff["del"]    = "#743d40"
+    let P.diff["change"] = "#495a6b"
+    let P.diff["txt"]    = "#534559"
 
     call s:RecolHi("Normal",       P.fg[2], P.bg[2])
     call s:RecolHi("Terminal",     P.fg[2], P.bg[2])
@@ -423,7 +444,7 @@ function! s:RecolApply() abort
     highlight! link LspInformationText       DiagnosticInfo
     highlight! link LspHintText              DiagnosticHint
 
-    let g:colors_name = "Gruvbox Dark"
+    let g:colors_name = "Hybrid"
 endfunction
 call s:RecolApply()
 " recol:end
