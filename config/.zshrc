@@ -471,7 +471,7 @@ sync-zshrc() {
 }
 sync-vimrc() {
     mkdir -p "$HOME/.vim"
-    curl -fsSL https://raw.githubusercontent.com/nlkli/dotfiles/main/config/vimrc > "$HOME/.vim/vimrc"
+    curl -fsSL https://raw.githubusercontent.com/nlkli/dotfiles/main/config/.vimrc > "$HOME/.vim/vimrc"
 }
 # mark/lable/block !lscolor
 LS_COLORS="rs=0:no=00:fi=00"
