@@ -96,6 +96,9 @@ llama-load() {
         -H 'Content-Type: application/json' \
         -d "$(jq -nc --arg m "$model" '{model: $m}')" && print
 }
+run-singbox-client() {
+    sudo sing-box run -C $HOME/.config/sing-box/
+}
 # mark/lable/block !alias
 alias e="${EDITOR:-vim}"
 alias c="clear"
@@ -383,6 +386,29 @@ update() {
     fi
     return "$failed"
 }
+macos-anim-off() {
+  defaults write -g NSAutomaticWindowAnimationsEnabled -bool false
+  defaults write -g NSWindowResizeTime -float 0.001
+  defaults write -g QLPanelAnimationDuration -float 0
+  defaults write -g NSScrollAnimationEnabled -bool false
+  defaults write com.apple.dock launchanim -bool false
+  defaults write com.apple.dock autohide-delay -float 0
+  defaults write com.apple.dock autohide-time-modifier -float 0
+  defaults write com.apple.dock expose-animation-duration -float 0.1
+  defaults write com.apple.finder DisableAllAnimations -bool true
+  killall Dock Finder
+}
+macos-anim-on() {
+  local k
+  for k in NSAutomaticWindowAnimationsEnabled NSWindowResizeTime QLPanelAnimationDuration NSScrollAnimationEnabled; do
+    defaults delete -g $k 2>/dev/null
+  done
+  for k in launchanim autohide-delay autohide-time-modifier expose-animation-duration; do
+    defaults delete com.apple.dock $k 2>/dev/null
+  done
+  defaults delete com.apple.finder DisableAllAnimations 2>/dev/null
+  killall Dock Finder
+}
 clang-format-init() {
   local target="${1:-.clang-format}"
 
@@ -439,6 +465,13 @@ macos-dns-set() {
 }
 macos-dns-clear() {
     sudo networksetup -setdnsservers Wi-Fi empty
+}
+sync-zshrc() {
+    curl -fsSL https://raw.githubusercontent.com/nlkli/dotfiles/main/config/.zshrc > "$HOME/.zshrc"
+}
+sync-vimrc() {
+    mkdir -p "$HOME/.vim"
+    curl -fsSL https://raw.githubusercontent.com/nlkli/dotfiles/main/config/vimrc > "$HOME/.vim/vimrc"
 }
 # mark/lable/block !lscolor
 LS_COLORS="rs=0:no=00:fi=00"
