@@ -473,6 +473,19 @@ sync-vimrc() {
     mkdir -p "$HOME/.vim"
     curl -fsSL https://raw.githubusercontent.com/nlkli/dotfiles/main/config/.vimrc > "$HOME/.vim/vimrc"
 }
+sync-nvim-conf() {
+    mkdir -p "$HOME/.config/nvim"
+    curl -fsSL https://raw.githubusercontent.com/nlkli/dotfiles/main/config/nvim/init.lua > "$HOME/.config/nvim/init.lua"
+}
+sync-tmux-conf() {
+    curl -fsSL https://raw.githubusercontent.com/nlkli/dotfiles/main/config/.tmux.conf > "$HOME/.tmux.conf"
+}
+sync-conf() {
+    sync-zshrc
+    sync-vimrc
+    sync-nvim-conf
+    sync-tmux-conf
+}
 # mark/lable/block !lscolor
 LS_COLORS="rs=0:no=00:fi=00"
 LS_COLORS+=":di=01;34"
